@@ -1,5 +1,5 @@
 import { site } from "@/content/site";
-import { telHref } from "@/lib/phone";
+import { smsHref } from "@/lib/phone";
 import { StripeRule } from "./StripeRule";
 
 type Props = {
@@ -8,19 +8,20 @@ type Props = {
   headingLevel?: "h2" | "h3";
 };
 
-/** "Call us to schedule your detailing appointment" with a tel: link. */
+/** "Text your car and package to book" with an sms: link to the detailing number. */
 export function PhoneCTA({ compact = false, headingLevel: H = "h2" }: Props) {
+  const d = site.detailing;
   return (
     <div className={["ms-phone", compact && "ms-phone-compact"].filter(Boolean).join(" ")}>
       <StripeRule />
       <div className="ms-phone-body">
         <div>
-          <span className="kicker">{site.detailing.bookingNotice}</span>
-          <H className={compact ? "headline" : "display-l"}>{site.detailing.phoneCta}</H>
+          <span className="kicker">{d.bookingNotice}</span>
+          <H className={compact ? "headline" : "display-l"}>{d.phoneCta}</H>
         </div>
-        <a className="ms-btn ms-btn-primary ms-btn-lg ms-phone-number" href={telHref()}>
-          <span className="visually-hidden">Call </span>
-          {site.contact.phone}
+        <a className="ms-btn ms-btn-primary ms-btn-lg ms-phone-number" href={smsHref(d.textPhone)}>
+          <span className="visually-hidden">{d.textLabel} </span>
+          {d.textPhone}
         </a>
       </div>
     </div>

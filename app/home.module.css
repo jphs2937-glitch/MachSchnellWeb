@@ -462,3 +462,7 @@
     translate: 0 -50%;
   }
 }
+
+.boardPopular {
+  border-color: var(--signal-red);
+}

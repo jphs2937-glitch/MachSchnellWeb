@@ -801,3 +801,24 @@
     }
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Detailing: the most popular package                                  */
+/* ------------------------------------------------------------------ */
+.ms-package-popular {
+  border: 2px solid var(--signal-red);
+}
+.ms-package-badge {
+  align-self: flex-start;
+  display: inline-block;
+  padding: var(--space-1) var(--space-2);
+  background: var(--signal-red);
+  color: var(--on-red, #fff);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+}

@@ -13,6 +13,11 @@ export function telHref(phone: string = site.contact.phone): string {
   return `tel:${phone}`;
 }
 
+/** sms: link, built the same way as telHref. */
+export function smsHref(phone: string): string {
+  return telHref(phone).replace(/^tel:/, "sms:");
+}
+
 /** E.164 number for structured data, or undefined while the phone is a placeholder. */
 export function phoneE164(phone: string = site.contact.phone): string | undefined {
   const digits = phone.replace(/\D/g, "");
