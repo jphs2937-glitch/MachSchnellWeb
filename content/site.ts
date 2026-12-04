@@ -180,13 +180,13 @@ export const site = {
     {
       id: "grand-prix" as UpgradeId,
       name: "Grand Prix",
-      price: "+$75",
+      price: "+$115",
       description: "Adds clay bar, premium hand wax, leather care and carpet shampoo.",
     },
     {
       id: "concours" as UpgradeId,
       name: "Concours",
-      price: "+$150",
+      price: "+$270",
       description: "Adds machine polish, paint sealant, engine bay and trim by hand.",
     },
   ],
