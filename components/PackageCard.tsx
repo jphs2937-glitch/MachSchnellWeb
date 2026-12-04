@@ -1,4 +1,4 @@
-import type { Package } from "@/content/site";
+import { site, type Package } from "@/content/site";
 import { FlapText } from "./FlapText";
 import { StripeRule } from "./StripeRule";
 
@@ -12,7 +12,8 @@ type Props = {
 /** A detailing package with its race-plate number. */
 export function PackageCard({ pkg, compact = false, headingLevel: H = "h3" }: Props) {
   return (
-    <article className={["ms-card", "ms-package", compact && "ms-package-compact"].filter(Boolean).join(" ")}>
+    <article className={["ms-card", "ms-package", compact && "ms-package-compact", pkg.popular && "ms-package-popular"].filter(Boolean).join(" ")}>
+      {pkg.popular && <span className="ms-package-badge">{site.detailing.popularLabel}</span>}
       <div className="ms-package-top">
         <span className="ms-plate" aria-label={`Package ${pkg.number}`}>
           <FlapText text={pkg.number} />

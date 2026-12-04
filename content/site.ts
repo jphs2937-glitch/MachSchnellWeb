@@ -181,13 +181,13 @@ export const site = {
       id: "grand-prix" as UpgradeId,
       name: "Grand Prix",
       price: "+$75",
-      description: "Full interior and exterior, leather conditioning, protective wax.",
+      description: "Adds clay bar, premium hand wax, leather care and carpet shampoo.",
     },
     {
       id: "concours" as UpgradeId,
       name: "Concours",
       price: "+$150",
-      description: "Our full collector-car detail with clay bar and premium wax.",
+      description: "Adds machine polish, paint sealant, engine bay and trim by hand.",
     },
   ],
 
@@ -227,65 +227,53 @@ export const site = {
   /* ------------------------------------------------------------------ */
 
   detailing: {
-    bookingNotice: "Book at least 2 days in advance.",
-    phoneCta: "Call us to schedule your detailing appointment",
+    bookingNotice: "Book 2 days ahead.",
+    phoneCta: "Text your car and package to book",
+    /** Detailing bookings go by text to this number. The club line stays in contact.phone. */
+    textPhone: "(346) 459-0349",
+    textLabel: "Text",
+    popularLabel: "Most popular",
     membersNote:
-      "Storage + Detail members get Pit Stop included, with upgrades to Grand Prix or Concours.",
+      "Members: Storage + 1 Detail, $450/month, includes one Pit Stop a month. Storage + 2 Details, $575/month, includes two.",
   },
 
+  /** Each package builds on the one before it. `tagline` is the line above the list. */
   packages: [
     {
       id: "pit-stop" as UpgradeId,
       number: "01",
       name: "Pit Stop",
-      price: "$125",
-      tagline: "Maintenance wash.",
-      includes: [
-        "Hand wash exterior",
-        "Wheel and tire cleaning",
-        "Light interior vacuum and glass cleaning",
-      ],
+      price: "$85",
+      tagline: "The maintenance wash.",
+      popular: false,
+      includes: ["Hand exterior wash", "Wheels and tires", "Glass cleaning", "Quick interior vacuum"],
     },
     {
       id: "qualifying",
       number: "02",
       name: "Qualifying",
-      price: "$225",
-      tagline: "Exterior: wash, clay bar and wax.",
-      includes: [
-        "Detailed exterior wash",
-        "Wheel and tire cleaning",
-        "Paint decontamination with clay bar",
-        "Premium wax application",
-      ],
+      price: "$165",
+      tagline: "Everything in Pit Stop, plus:",
+      popular: true,
+      includes: ["Full interior: carpets and trunk", "Dash and console wipe-down", "Door jambs", "Tire dressing"],
     },
     {
       id: "grand-prix" as UpgradeId,
       number: "03",
       name: "Grand Prix",
       price: "$275",
-      tagline: "Full interior and exterior.",
-      includes: [
-        "Premium exterior wash",
-        "Detailed interior cleaning",
-        "Carpet and trunk vacuum",
-        "Glass cleaning and leather conditioning",
-        "Protective wax",
-      ],
+      tagline: "Everything in Qualifying, plus:",
+      popular: false,
+      includes: ["Clay bar decontamination", "Premium hand wax", "Leather clean and condition", "Carpet and mat shampoo"],
     },
     {
       id: "concours" as UpgradeId,
       number: "04",
       name: "Concours",
-      price: "$350",
-      tagline: "Full detail for collector cars.",
-      includes: [
-        "Gentle exterior wash",
-        "Premium interior detailing",
-        "Clay bar paint decontamination",
-        "Premium wax",
-        "Attention to emblems, trim and delicate details",
-      ],
+      price: "$450",
+      tagline: "Everything in Grand Prix, plus:",
+      popular: false,
+      includes: ["One-step machine polish", "Paint sealant", "Engine bay detail", "Emblems and trim by hand"],
     },
   ],
 
@@ -301,7 +289,7 @@ export const site = {
     primaryCta: { label: "Become a member", href: "/join" },
     secondaryCta: { label: "See storage", href: "/storage" },
     /** Price line under the hero lead. */
-    priceLine: "Storage from $300/month · Detailing from $125",
+    priceLine: "Storage from $300/month · Detailing from $85",
     /** Giant word that slides across the hero photo, and the two lines of the big-type band. */
     sceneWord: "Mach Schnell · Mach Schnell · Mach Schnell ·",
     bigType: ["Store · Detail · Drive · Store · Detail · Drive ·", "Houston · Est. 2026 · Houston · Est. 2026 · Houston ·"],
@@ -312,7 +300,7 @@ export const site = {
       "Climate controlled",
       "Secure · Gated · Camera-monitored",
       "Battery tender and car cover included",
-      "Detailing from $125",
+      "Detailing from $85",
       "Storage from $300/month",
       "Access Mon–Fri · 09:00–17:00",
       "Tours by appointment",
@@ -355,7 +343,7 @@ export const site = {
     detailingTeaser: {
       kicker: "Detailing",
       title: "Four packages",
-      text: "Done at our climate-controlled facility by a professional detailer. Book at least 2 days in advance.",
+      text: "Done in our climate-controlled facility by a professional detailer. Text to book, 2 days ahead.",
       link: { label: "All packages", href: "/detailing" },
     },
 
@@ -438,10 +426,10 @@ export const site = {
   detailingPage: {
     seoTitle: "Car detailing in Houston",
     seoDescription:
-      "Four detailing packages for luxury and collector cars in Houston, from $125. Done at our climate-controlled facility by a professional detailer.",
+      "Four detailing packages for luxury and collector cars in Houston, from $85. Done in our climate-controlled facility by a professional detailer. Text to book.",
     kicker: "Detailing · Houston",
-    title: "Detailing",
-    lead: "Performed at our climate-controlled facility by a professional detailer.",
+    title: "Detailed in-house",
+    lead: "Four packages, done in our climate-controlled facility by a professional detailer.",
     packagesKicker: "Packages",
     packagesTitle: "Four packages",
     membersLink: { label: "Storage plans", href: "/storage" },

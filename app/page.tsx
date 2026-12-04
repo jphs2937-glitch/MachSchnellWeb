@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type React from "react";
 import { ogImages } from "@/lib/seo";
 import { addressLine, site } from "@/content/site";
-import { telHref } from "@/lib/phone";
+import { smsHref, telHref } from "@/lib/phone";
 import { AmenityList } from "@/components/AmenityList";
 import { Button } from "@/components/Button";
 import { CoupeDraw } from "@/components/CoupeDraw";
@@ -215,7 +215,8 @@ export default function Home() {
           </div>
           <ol role="list" className={styles.pitTrack}>
             {site.packages.map((pkg) => (
-              <li key={pkg.id} className={styles.board}>
+              <li key={pkg.id} className={[styles.board, pkg.popular && styles.boardPopular].filter(Boolean).join(" ")}>
+                {pkg.popular && <span className="ms-package-badge">{site.detailing.popularLabel}</span>}
                 <span className={styles.boardNo} aria-hidden="true">
                   {pkg.number}
                 </span>
@@ -233,8 +234,8 @@ export default function Home() {
               <p className="kicker">{site.detailing.bookingNotice}</p>
               <h3 className="display-l">{site.detailing.phoneCta}</h3>
               <div className="ms-btn-row">
-                <Button href={telHref()} variant="primary" size="lg">
-                  {home.callLabel} {site.contact.phone}
+                <Button href={smsHref(site.detailing.textPhone)} variant="primary" size="lg">
+                  {site.detailing.textLabel} {site.detailing.textPhone}
                 </Button>
               </div>
               <div>
